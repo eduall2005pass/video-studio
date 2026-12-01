@@ -1,0 +1,9 @@
+{
+  "composition": "StudioShowcase-1080p",
+  "resolution": "1080p",
+  "crf": "18",
+  "bgm": "",
+  "publishRelease": true,
+  "releaseTag": "v1-studio-showcase",
+  "notes": "Initial 1080p verification render of eduall2005pass/video-studio"
+}

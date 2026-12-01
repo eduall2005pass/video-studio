@@ -1,0 +1,28 @@
+{
+  "name": "video-studio",
+  "version": "1.0.0",
+  "description": "Hands-free GitHub-synced professional 1080p/2K video editing & motion graphics studio powered by Remotion + FFmpeg",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "node scripts/render.mjs",
+    "render:preview": "node scripts/render.mjs --composition=StudioShowcase-1080p --resolution=720p --crf=26",
+    "render:1080p": "node scripts/render.mjs --composition=StudioShowcase-1080p --resolution=1080p --crf=18",
+    "render:2k": "node scripts/render.mjs --composition=StudioShowcase-2K --resolution=2k --crf=16",
+    "ffmpeg:info": "node scripts/ffmpeg-tools.mjs info"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/transitions": "4.0.242",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
