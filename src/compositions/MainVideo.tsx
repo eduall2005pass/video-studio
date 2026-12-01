@@ -15,7 +15,7 @@ export interface SceneItem {
   body: string;
 }
 
-export interface MainVideoProps {
+export type MainVideoProps = {
   title: string;
   subtitle: string;
   accentColor: string;

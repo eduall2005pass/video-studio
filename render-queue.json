@@ -5,5 +5,5 @@
   "bgm": "",
   "publishRelease": true,
   "releaseTag": "v1-studio-showcase",
-  "notes": "Initial 1080p verification render of eduall2005pass/video-studio"
+  "notes": "Verified 1080p auto-render pipeline test"
 }

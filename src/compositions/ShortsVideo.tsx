@@ -7,7 +7,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 
-export interface ShortsVideoProps {
+export type ShortsVideoProps = {
   hook: string;
   tagline: string;
   accentColor: string;
