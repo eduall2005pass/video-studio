@@ -1,0 +1,82 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: 'Composition ID to render'
+        required: true
+        default: 'MainVideo'
+        type: choice
+        options:
+          - MainVideo
+          - MainVideo2K
+          - ShortsVideo
+      crf:
+        description: 'Video quality CRF (lower = higher quality, e.g. 16-20)'
+        required: false
+        default: '18'
+        type: string
+      props_json:
+        description: 'Optional JSON props override (leave empty for defaults)'
+        required: false
+        default: ''
+        type: string
+      publish_release:
+        description: 'Also attach MP4 to a GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render MP4
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          CRF: ${{ inputs.crf }}
+          PROPS_JSON: ${{ inputs.props_json }}
+        run: |
+          mkdir -p out
+          OUT_FILE="out/${COMPOSITION}-${GITHUB_RUN_NUMBER}.mp4"
+          if [ -n "$PROPS_JSON" ]; then
+            npx remotion render src/index.ts "$COMPOSITION" "$OUT_FILE"               --codec=h264               --crf="$CRF"               --props="$PROPS_JSON"
+          else
+            npx remotion render src/index.ts "$COMPOSITION" "$OUT_FILE"               --codec=h264               --crf="$CRF"
+          fi
+          echo "OUT_FILE=$OUT_FILE" >> "$GITHUB_ENV"
+          ls -lh "$OUT_FILE"
+
+      - name: Upload Rendered Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-run-${{ github.run_number }}
+          path: ${{ env.OUT_FILE }}
+          retention-days: 30
+
+      - name: Publish GitHub Release (Optional)
+        if: ${{ inputs.publish_release == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="render-${{ inputs.composition }}-v${{ github.run_number }}"
+          gh release create "$TAG" "${{ env.OUT_FILE }}"             --title "Render: ${{ inputs.composition }} (#${{ github.run_number }})"             --notes "Automated Remotion render from commit ${{ github.sha }}"
