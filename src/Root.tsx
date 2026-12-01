@@ -3,6 +3,8 @@ import { Composition } from 'remotion';
 import { StudioShowcase, StudioShowcaseProps } from './compositions/StudioShowcase';
 import { MainVideo, MainVideoProps } from './compositions/MainVideo';
 import { ShortsVideo, ShortsVideoProps } from './compositions/ShortsVideo';
+import { RabkeVhuleFilm } from './projects/rabke-vhule/RabkeVhuleFilm';
+import { FILM_FPS, TOTAL_FILM_FRAMES } from './projects/rabke-vhule/scenesData';
 import { RESOLUTIONS } from './theme';
 
 const defaultShowcaseProps: StudioShowcaseProps = {
@@ -45,6 +47,24 @@ const SHOWCASE_FRAMES = 315;
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="RabkeVhuleFilm"
+        component={RabkeVhuleFilm}
+        durationInFrames={TOTAL_FILM_FRAMES}
+        fps={FILM_FPS}
+        width={RESOLUTIONS['1080p'].width}
+        height={RESOLUTIONS['1080p'].height}
+      />
+
+      <Composition
+        id="RabkeVhuleFilm-2K"
+        component={RabkeVhuleFilm}
+        durationInFrames={TOTAL_FILM_FRAMES}
+        fps={FILM_FPS}
+        width={RESOLUTIONS['2k'].width}
+        height={RESOLUTIONS['2k'].height}
+      />
+
       <Composition
         id="StudioShowcase-1080p"
         component={StudioShowcase}

@@ -1,9 +1,9 @@
 {
-  "composition": "StudioShowcase-1080p",
+  "composition": "RabkeVhuleFilm",
   "resolution": "1080p",
   "crf": "18",
   "bgm": "",
   "publishRelease": true,
-  "releaseTag": "v1-studio-showcase",
-  "notes": "Verified 1080p auto-render pipeline test"
+  "releaseTag": "rabke-vhule-1080p",
+  "notes": "5-minute 1080p 24fps Islamic Animated Short Film: যাকে পেতে গিয়ে রবকে ভুলে গিয়েছিলাম"
 }
