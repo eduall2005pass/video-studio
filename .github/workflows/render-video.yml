@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Remotion Composition ID (e.g. StudioShowcase-1080p, StudioShowcase-2K)'
+        description: 'Remotion Composition ID (e.g. StudioShowcase-1080p, RabkeVhuleFilm)'
         required: true
         default: 'StudioShowcase-1080p'
       resolution:
@@ -61,6 +61,11 @@ jobs:
 
       - name: Typecheck project
         run: npm run typecheck
+
+      - name: Download Large Raw Assets (GitHub Releases / Direct URLs)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-assets.mjs
 
       - name: Resolve render parameters
         id: params

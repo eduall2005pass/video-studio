@@ -1,0 +1,4 @@
+{
+  "$comment": "Add large raw videos/audio here (up to 2GB each) so GitHub Actions downloads them into public/assets/ before rendering. Supported types: 'github-release' (tag, asset, dest) and 'url' (url, dest).",
+  "assets": []
+}
