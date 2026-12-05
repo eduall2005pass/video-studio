@@ -1,0 +1,4 @@
+{
+  "$comment": "Add Google Drive share links (Anyone with the link) or direct video/audio URLs here and push to main to auto-import into the raw-clips GitHub Release. Example item: { \"url\": \"https://drive.google.com/file/d/.../view\", \"name\": \"shot-01.mp4\", \"dest\": \"raw/shot-01.mp4\", \"tag\": \"raw-clips\" }",
+  "items": []
+}

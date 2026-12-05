@@ -1,0 +1,88 @@
+name: Upload / Import Raw Video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'upload-queue.json'
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: 'Google Drive share link (Anyone with link) or Direct Video/Audio URL'
+        required: true
+        type: string
+      asset_name:
+        description: 'Filename to save in Release (e.g. shot-01.mp4, bgm.mp3)'
+        required: true
+        type: string
+      dest_path:
+        description: 'Path inside public/assets/ (optional, default: raw/<asset_name>)'
+        required: false
+        default: ''
+        type: string
+      release_tag:
+        description: 'Target GitHub Release tag'
+        required: false
+        default: 'raw-clips'
+        type: string
+      register_in_manifest:
+        description: 'Auto-add to assets-manifest.json for Render Video workflow'
+        required: false
+        default: true
+        type: boolean
+      overwrite:
+        description: 'Overwrite existing asset if same filename exists'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  import-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python & Install gdown + FFmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --no-cache-dir --break-system-packages gdown || pip3 install --no-cache-dir gdown
+
+      - name: Import Video to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_URL: ${{ github.event.inputs.source_url }}
+          ASSET_NAME: ${{ github.event.inputs.asset_name }}
+          DEST_PATH: ${{ github.event.inputs.dest_path }}
+          RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          REGISTER_MANIFEST: ${{ github.event.inputs.register_in_manifest }}
+          OVERWRITE_ASSET: ${{ github.event.inputs.overwrite }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/import-video.mjs               --url="$SOURCE_URL"               --name="$ASSET_NAME"               --dest="$DEST_PATH"               --tag="${RELEASE_TAG:-raw-clips}"               --register="${REGISTER_MANIFEST:-true}"               --overwrite="${OVERWRITE_ASSET:-true}"
+          else
+            node scripts/import-video.mjs --queue=upload-queue.json
+          fi
+
+      - name: Commit updated manifest & queue
+        run: |
+          if [ -n "$(git status --porcelain assets-manifest.json upload-queue.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets-manifest.json upload-queue.json
+            git commit -m "chore(assets): register imported raw video(s) in assets-manifest.json [skip ci]"
+            git push
+          else
+            echo "No manifest or queue changes to commit."
+          fi

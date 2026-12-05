@@ -34,3 +34,11 @@ npm run render:preview     # Fast 720p preview render
 npm run render:1080p       # Full 1080p render + FFmpeg mastering
 npm run render:2k          # Full 2K (2560x1440) render + FFmpeg mastering
 ```
+
+## Raw Video Upload (URL / Google Drive)
+Import large raw videos or audio (up to **2 GB** per file) directly from **Google Drive** or any **direct URL** into the `raw-clips` GitHub Release—without storing heavy binaries in Git:
+
+1. **GitHub Actions UI (Recommended):** Go to **Actions → Upload / Import Raw Video → Run workflow**, paste your Google Drive share link (*Anyone with the link*) or direct URL, set the filename (e.g. `shot-01.mp4`), and run.
+2. **Batch Queue (`upload-queue.json`):** Add one or more `{ "url", "name", "dest" }` entries to `upload-queue.json` and push to `main`.
+
+Imported files are automatically uploaded to the `raw-clips` Release and registered in `assets-manifest.json`, so `Render Video` downloads them into `public/assets/` before rendering.

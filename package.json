@@ -10,7 +10,9 @@
     "render:preview": "node scripts/render.mjs --composition=StudioShowcase-1080p --resolution=720p --crf=26",
     "render:1080p": "node scripts/render.mjs --composition=StudioShowcase-1080p --resolution=1080p --crf=18",
     "render:2k": "node scripts/render.mjs --composition=StudioShowcase-2K --resolution=2k --crf=16",
-    "ffmpeg:info": "node scripts/ffmpeg-tools.mjs info"
+    "ffmpeg:info": "node scripts/ffmpeg-tools.mjs info",
+    "import:video": "node scripts/import-video.mjs",
+    "fetch:assets": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.242",
